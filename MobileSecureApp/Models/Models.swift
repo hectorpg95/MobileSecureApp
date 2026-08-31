@@ -6,12 +6,12 @@
 //
 import Foundation
 
-struct UserResponse: Codable {
+struct UserResponse: Codable, Sendable {
     let page: Int?
     let data: [User]?
 }
 
-struct User: Codable {
+struct User: Codable, Sendable {
     let id: Int
     let email: String
     let first_name: String
@@ -19,7 +19,7 @@ struct User: Codable {
     let avatar: String
 }
 
-struct CreateUserResponse: Codable {
+struct CreateUserResponse: Codable, Sendable {
     let id: String?
     let name: String?
     let job: String?

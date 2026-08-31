@@ -10,7 +10,7 @@ import Foundation
 class APIService {
     static let shared = APIService()
     
-    func fetchUsers(completion: @escaping (Result<[User], Error>) -> Void) {
+    nonisolated func fetchUsers(completion: @escaping (Result<[User], Error>) -> Void) {
         guard let url = URL(string: "https://reqres.in/api/users?page=1") else { return }
         
         URLSession.shared.dataTask(with: url) { data, response, error in
@@ -28,7 +28,7 @@ class APIService {
         }.resume()
     }
     
-    func registerLog(name: String, job: String, completion: @escaping (Result<CreateUserResponse, Error>) -> Void) {
+    nonisolated func registerLog(name: String, job: String, completion: @escaping (Result<CreateUserResponse, Error>) -> Void) {
         guard let url = URL(string: "https://reqres.in/api/users") else { return }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
